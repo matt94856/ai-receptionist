@@ -9,7 +9,7 @@ const env = {
 
   twilioAccountSid: process.env.TWILIO_ACCOUNT_SID,
   twilioAuthToken: process.env.TWILIO_AUTH_TOKEN,
-  twilioPhoneNumber: process.env.TWILIO_PHONE_NUMBER,
+  twilioPhoneNumber: process.env.TWILIO_PHONE_NUMBER?.replace(/\s/g, ''),
 
   vapiApiKey: process.env.VAPI_API_KEY,
   vapiAssistantId: process.env.VAPI_ASSISTANT_ID,

@@ -267,9 +267,10 @@ All URLs must be **HTTPS** in production.
 3. Add all environment variables from `.env.example`.
 4. Set `BASE_URL` to `https://ai-receptionist-production-fe9b.up.railway.app`.
 5. Set `NODE_ENV=production`.
-6. Railway sets `PORT` automatically — do not hardcode in Railway.
-7. Update Twilio and Vapi webhooks to the Railway `BASE_URL`.
-8. Optional: `SYNC_VAPI_ASSISTANT_ON_START=true` on first deploy.
+6. **Do not set `PORT=3000` on Railway** unless your public domain is also routed to port 3000. Railway injects `PORT` automatically — your app listens on that value. When creating the domain, enter the same port shown in Railway **Variables** for `PORT`.
+7. Railway health check uses `/health` (see `railway.toml`).
+8. Update Twilio and Vapi webhooks to the Railway `BASE_URL`.
+9. Optional: `SYNC_VAPI_ASSISTANT_ON_START=true` on first deploy.
 
 **Start command:** `npm start`
 

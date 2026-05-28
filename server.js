@@ -79,8 +79,14 @@ app.get('/', (req, res) => {
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-async function start() {
-  await calendlyService.initializeCalendly();
+async function startBackgroundServices() {
+  try {
+    await calendlyService.initializeCalendly();
+  } catch (error) {
+    logger.error('Calendly initialization failed (will retry on first booking)', {
+      error: error.message,
+    });
+  }
 
   if (env.syncVapiAssistantOnStart) {
     try {
@@ -92,22 +98,32 @@ async function start() {
       });
     }
   }
+}
 
-  app.listen(env.port, () => {
-    logger.info(`Server listening on port ${env.port}`, {
-      baseUrl: env.baseUrl,
-      nodeEnv: env.nodeEnv,
-    });
-    console.log(`
+async function start() {
+  const host = '0.0.0.0';
+
+  await new Promise((resolve) => {
+    app.listen(env.port, host, () => {
+      logger.info(`Server listening on ${host}:${env.port}`, {
+        baseUrl: env.baseUrl,
+        nodeEnv: env.nodeEnv,
+        railwayPort: process.env.PORT,
+      });
+      console.log(`
 ╔══════════════════════════════════════════════════════════════╗
 ║  Matt Fuller AI Recruiting Receptionist                      ║
-║  http://localhost:${env.port}                                      ║
+║  Listening on port ${env.port} (Railway PORT=${process.env.PORT || 'n/a'})     ║
 ║  Health: ${env.baseUrl}/health                            ║
 ║  Twilio webhook: ${env.baseUrl}/incoming-call           ║
 ║  Vapi webhook: ${env.baseUrl}/webhook/vapi                ║
 ╚══════════════════════════════════════════════════════════════╝
 `);
+      resolve();
+    });
   });
+
+  startBackgroundServices();
 }
 
 start().catch((error) => {

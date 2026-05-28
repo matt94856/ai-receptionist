@@ -30,7 +30,12 @@ const envSchema = z.object({
  * In development, logs warnings for missing optional vars but still requires core keys.
  */
 function validateEnv() {
-  const result = envSchema.safeParse(process.env);
+  const envForValidation = {
+    ...process.env,
+    TWILIO_PHONE_NUMBER: process.env.TWILIO_PHONE_NUMBER?.replace(/\s/g, ''),
+  };
+
+  const result = envSchema.safeParse(envForValidation);
 
   if (!result.success) {
     const formatted = result.error.issues
