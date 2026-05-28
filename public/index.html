@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matt Fuller — AI Recruiting Receptionist</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .card {
+        max-width: 520px;
+        background: var(--card);
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 0.5rem;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      code {
+        background: #334155;
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      ul {
+        padding-left: 1.25rem;
+        color: var(--muted);
+      }
+      .status {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: #14532d;
+        color: #86efac;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Matt Fuller AI Receptionist</h1>
+      <p>
+        Voice AI receptionist for locums physician recruiting. Powered by
+        Twilio, Vapi, OpenAI, and Calendly.
+      </p>
+      <ul>
+        <li>Inbound calls → <code>POST /incoming-call</code></li>
+        <li>Health check → <code>GET /health</code></li>
+        <li>Vapi tools → <code>POST /webhook/vapi</code></li>
+      </ul>
+      <span class="status" id="status">Checking…</span>
+    </div>
+    <script>
+      fetch('/health')
+        .then((r) => r.json())
+        .then(() => {
+          document.getElementById('status').textContent = 'Server online';
+        })
+        .catch(() => {
+          document.getElementById('status').textContent = 'Server offline';
+          document.getElementById('status').style.background = '#7f1d1d';
+          document.getElementById('status').style.color = '#fecaca';
+        });
+    </script>
+  </body>
+</html>
