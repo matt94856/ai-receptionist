@@ -249,12 +249,23 @@ All URLs must be **HTTPS** in production.
 
 ---
 
+## Production URLs (Railway)
+
+| Endpoint | URL |
+|----------|-----|
+| Base | `https://ai-receptionist-production-fe9b.up.railway.app` |
+| Health | `https://ai-receptionist-production-fe9b.up.railway.app/health` |
+| Twilio webhook | `https://ai-receptionist-production-fe9b.up.railway.app/incoming-call` |
+| Vapi webhook | `https://ai-receptionist-production-fe9b.up.railway.app/webhook/vapi` |
+
+---
+
 ## Railway deployment
 
 1. Push this repo to GitHub.
 2. [Railway](https://railway.app) → **New Project** → **Deploy from GitHub**.
 3. Add all environment variables from `.env.example`.
-4. Set `BASE_URL` to your Railway public URL (e.g. `https://your-app.up.railway.app`).
+4. Set `BASE_URL` to `https://ai-receptionist-production-fe9b.up.railway.app`.
 5. Set `NODE_ENV=production`.
 6. Railway sets `PORT` automatically — do not hardcode in Railway.
 7. Update Twilio and Vapi webhooks to the Railway `BASE_URL`.

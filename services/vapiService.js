@@ -65,7 +65,8 @@ async function ensureSchedulingTools(client) {
     );
 
     if (match?.id) {
-      const { data } = await client.patch(`/tool/${match.id}`, payload);
+      const { type, async, ...updatePayload } = payload;
+      const { data } = await client.patch(`/tool/${match.id}`, updatePayload);
       toolIds.push(data.id || match.id);
       logger.info('Vapi tool updated', { name, toolId: data.id || match.id });
     } else {
